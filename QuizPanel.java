@@ -23,7 +23,7 @@ public class QuizPanel extends JPanel {
         setBackground(Color.WHITE);
 
         // Title
-        JLabel titleLabel = new JLabel("Java Quiz", SwingConstants.CENTER);
+        JLabel titleLabel = new JLabel("HTML Quiz", SwingConstants.CENTER);
         titleLabel.setFont(new Font("Arial", Font.BOLD, 24));
 
         // Question number
@@ -48,265 +48,314 @@ public class QuizPanel extends JPanel {
 
         add(topPanel, BorderLayout.NORTH);
         add(questionLabel, BorderLayout.CENTER);
-       JPanel bottomPanel = new JPanel(new BorderLayout());
 
-bottomPanel.add(answerPanel, BorderLayout.CENTER);
+        JPanel bottomPanel = new JPanel(new BorderLayout());
+        bottomPanel.add(answerPanel, BorderLayout.CENTER);
 
-JPanel buttonPanel = new JPanel();
-buttonPanel.add(nextButton);
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.add(nextButton);
 
-bottomPanel.add(buttonPanel, BorderLayout.SOUTH);
-
-add(bottomPanel, BorderLayout.SOUTH);
+        bottomPanel.add(buttonPanel, BorderLayout.SOUTH);
+        add(bottomPanel, BorderLayout.SOUTH);
 
         loadQuestions();
         displayQuestion();
     }
-public void setOnHome(Runnable onHome) {
-    this.onHome = onHome;
-}
 
-    
-private void loadQuestions() {
-
-    quiz.addQuestion(new MultipleChoiceQuestion(
-        "1. Which keyword is used to create a class in Java?",
-        "B",
-        new String[]{"A. method", "B. class", "C. object", "D. public"}
-    ));
-
-    quiz.addQuestion(new MultipleChoiceQuestion(
-        "2. Which method is the starting point of a Java program?",
-        "A",
-        new String[]{"A. main()", "B. start()", "C. run()", "D. begin()"}
-    ));
-
-    quiz.addQuestion(new MultipleChoiceQuestion(
-        "3. Which data type stores whole numbers?",
-        "C",
-        new String[]{"A. double", "B. String", "C. int", "D. boolean"}
-    ));
-
-    quiz.addQuestion(new MultipleChoiceQuestion(
-        "4. Which symbol ends a Java statement?",
-        "A",
-        new String[]{"A. ;", "B. :", "C. .", "D. ,"}
-    ));
-
-    quiz.addQuestion(new MultipleChoiceQuestion(
-        "5. Which keyword is used to create an object?",
-        "D",
-        new String[]{"A. class", "B. this", "C. void", "D. new"}
-    ));
-
-    quiz.addQuestion(new MultipleChoiceQuestion(
-        "6. Which data type stores true or false?",
-        "B",
-        new String[]{"A. int", "B. boolean", "C. char", "D. String"}
-    ));
-
-    quiz.addQuestion(new MultipleChoiceQuestion(
-        "7. Which symbol is used for single-line comments?",
-        "C",
-        new String[]{"A. /*", "B. #", "C. //", "D. <!--"}
-    ));
-
-    quiz.addQuestion(new MultipleChoiceQuestion(
-        "8. Which keyword is used for inheritance?",
-        "A",
-        new String[]{"A. extends", "B. implements", "C. import", "D. package"}
-    ));
-
-    quiz.addQuestion(new MultipleChoiceQuestion(
-        "9. Which keyword is used to implement an interface?",
-        "B",
-        new String[]{"A. extends", "B. implements", "C. interface", "D. super"}
-    ));
-
-    quiz.addQuestion(new MultipleChoiceQuestion(
-        "10. Which method displays text in the console?",
-        "D",
-        new String[]{"A. System.input()", "B. print.text()", "C. display()", "D. System.out.println()"}
-    ));
-
-    quiz.addQuestion(new TrueFalseQuestion(
-        "11. Java is an object-oriented programming language.",
-        "True"
-    ));
-
-    quiz.addQuestion(new TrueFalseQuestion(
-        "12. The int data type is used to store decimal numbers.",
-        "False"
-    ));
-
-    quiz.addQuestion(new TrueFalseQuestion(
-        "13. A Java class can contain methods.",
-        "True"
-    ));
-
-    quiz.addQuestion(new TrueFalseQuestion(
-        "14. String is a primitive data type in Java.",
-        "False"
-    ));
-
-    quiz.addQuestion(new TrueFalseQuestion(
-        "15. The main method is commonly used as the entry point of a Java application.",
-        "True"
-    ));
-
-    quiz.addQuestion(new TrueFalseQuestion(
-        "16. Java is case-sensitive.",
-        "True"
-    ));
-
-    quiz.addQuestion(new TrueFalseQuestion(
-        "17. The keyword extends is used to implement an interface.",
-        "False"
-    ));
-
-    quiz.addQuestion(new TrueFalseQuestion(
-        "18. An array can store multiple values of the same type.",
-        "True"
-    ));
-
-    quiz.addQuestion(new TrueFalseQuestion(
-        "19. The boolean data type stores only true or false values.",
-        "True"
-    ));
-
-    quiz.addQuestion(new TrueFalseQuestion(
-        "20. A constructor must have a return type such as void.",
-        "False"
-    ));
-}
-
-
-private void displayQuestion() {
-
-    // Stop when all questions have been answered
-    if (currentQuestion >= quiz.getTotalQuestions()) {
-        showResults();
-        return;
+    public void setOnHome(Runnable onHome) {
+        this.onHome = onHome;
     }
 
-    Question question = quiz.getQuestion(currentQuestion);
+    private void loadQuestions() {
 
-    questionNumberLabel.setText(
-        "Question " + (currentQuestion + 1) +
-        " of " + quiz.getTotalQuestions()
-    );
+        // MULTIPLE CHOICE QUESTIONS (1-10)
 
-    questionLabel.setText("<html><div style='text-align:center; width:300px;'>"
-            + question.getQuestionText() + "</div></html>");
+        quiz.addQuestion(new MultipleChoiceQuestion(
+            "1. What does HTML stand for?",
+            "B",
+            new String[]{
+                "A. HighText Machine Language",
+                "B. HyperText Markup Language",
+                "C. Hyper Transfer Main Language",
+                "D. Home Tool Markup Language"
+            }
+        ));
 
-    answerPanel.removeAll();
+        quiz.addQuestion(new MultipleChoiceQuestion(
+            "2. Which tag is the root element of an HTML document?",
+            "A",
+            new String[]{
+                "A. <html>",
+                "B. <head>",
+                "C. <body>",
+                "D. <title>"
+            }
+        ));
 
-    answerGroup = new ButtonGroup();
-    selectedAnswer = "";
+        quiz.addQuestion(new MultipleChoiceQuestion(
+            "3. Which HTML element contains the visible page content?",
+            "C",
+            new String[]{
+                "A. <head>",
+                "B. <title>",
+                "C. <body>",
+                "D. <meta>"
+            }
+        ));
 
-    if (question instanceof MultipleChoiceQuestion) {
+        quiz.addQuestion(new MultipleChoiceQuestion(
+            "4. Which tag creates the largest heading?",
+            "B",
+            new String[]{
+                "A. <h6>",
+                "B. <h1>",
+                "C. <heading>",
+                "D. <head>"
+            }
+        ));
 
-        MultipleChoiceQuestion mcq = (MultipleChoiceQuestion) question;
+        quiz.addQuestion(new MultipleChoiceQuestion(
+            "5. Which tag is used to create a paragraph?",
+            "D",
+            new String[]{
+                "A. <para>",
+                "B. <text>",
+                "C. <h1>",
+                "D. <p>"
+            }
+        ));
 
-        for (String option : mcq.getOptions()) {
+        quiz.addQuestion(new MultipleChoiceQuestion(
+            "6. Which HTML tag creates a hyperlink?",
+            "A",
+            new String[]{
+                "A. <a>",
+                "B. <link>",
+                "C. <href>",
+                "D. <url>"
+            }
+        ));
 
-            JRadioButton radioButton = new JRadioButton(option);
-            radioButton.setBackground(Color.WHITE);
+        quiz.addQuestion(new MultipleChoiceQuestion(
+            "7. Which tag is used to display an image?",
+            "C",
+            new String[]{
+                "A. <picturefile>",
+                "B. <image>",
+                "C. <img>",
+                "D. <photo>"
+            }
+        ));
 
-            radioButton.addActionListener(e -> {
-                selectedAnswer = option.substring(0, 1);
-            });
+        quiz.addQuestion(new MultipleChoiceQuestion(
+            "8. Which attribute specifies the image file location?",
+            "B",
+            new String[]{
+                "A. href",
+                "B. src",
+                "C. alt",
+                "D. link"
+            }
+        ));
 
-            answerGroup.add(radioButton);
-            answerPanel.add(radioButton);
+        quiz.addQuestion(new MultipleChoiceQuestion(
+            "9. Which tag creates an ordered list?",
+            "A",
+            new String[]{
+                "A. <ol>",
+                "B. <ul>",
+                "C. <li>",
+                "D. <list>"
+            }
+        ));
+
+        quiz.addQuestion(new MultipleChoiceQuestion(
+            "10. Which tag inserts a line break?",
+            "D",
+            new String[]{
+                "A. <break>",
+                "B. <lb>",
+                "C. <line>",
+                "D. <br>"
+            }
+        ));
+
+        // TRUE OR FALSE QUESTIONS (11-20)
+
+        quiz.addQuestion(new TrueFalseQuestion(
+            "11. HTML is a markup language used to structure web pages.",
+            "True"
+        ));
+
+        quiz.addQuestion(new TrueFalseQuestion(
+            "12. HTML tags are normally written inside angle brackets.",
+            "True"
+        ));
+
+        quiz.addQuestion(new TrueFalseQuestion(
+            "13. The <title> tag displays the main heading inside the webpage body.",
+            "False"
+        ));
+
+        quiz.addQuestion(new TrueFalseQuestion(
+            "14. The <a> tag is used to create hyperlinks.",
+            "True"
+        ));
+
+        quiz.addQuestion(new TrueFalseQuestion(
+            "15. The <img> element requires a closing </img> tag in HTML.",
+            "False"
+        ));
+
+        quiz.addQuestion(new TrueFalseQuestion(
+            "16. The <ul> tag creates an unordered list.",
+            "True"
+        ));
+
+        quiz.addQuestion(new TrueFalseQuestion(
+            "17. The href attribute is used to specify an image file location.",
+            "False"
+        ));
+
+        quiz.addQuestion(new TrueFalseQuestion(
+            "18. The <h6> tag represents the largest heading in HTML.",
+            "False"
+        ));
+
+        quiz.addQuestion(new TrueFalseQuestion(
+            "19. The <p> tag is used to define a paragraph.",
+            "True"
+        ));
+
+        quiz.addQuestion(new TrueFalseQuestion(
+            "20. HTML tag names are case-sensitive.",
+            "False"
+        ));
+    }
+
+    private void displayQuestion() {
+
+        if (currentQuestion >= quiz.getTotalQuestions()) {
+            showResults();
+            return;
         }
 
-    } else {
+        Question question = quiz.getQuestion(currentQuestion);
 
-        JRadioButton trueButton = new JRadioButton("True");
-        JRadioButton falseButton = new JRadioButton("False");
-
-        trueButton.setBackground(Color.WHITE);
-        falseButton.setBackground(Color.WHITE);
-
-        trueButton.addActionListener(e -> selectedAnswer = "True");
-        falseButton.addActionListener(e -> selectedAnswer = "False");
-
-        answerGroup.add(trueButton);
-        answerGroup.add(falseButton);
-
-        answerPanel.add(trueButton);
-        answerPanel.add(falseButton);
-    }
-
-    answerPanel.revalidate();
-    answerPanel.repaint();
-}
-
-    
-private void nextQuestion() {
-
-    // Check whether the user selected an answer
-    if (selectedAnswer.isEmpty()) {
-        JOptionPane.showMessageDialog(
-            this,
-            "Please select an answer first!",
-            "No Answer Selected",
-            JOptionPane.WARNING_MESSAGE
+        questionNumberLabel.setText(
+            "Question " + (currentQuestion + 1) +
+            " of " + quiz.getTotalQuestions()
         );
-        return;
+
+        questionLabel.setText(
+            "<html><div style='text-align:center; width:300px;'>"
+            + question.getQuestionText() + "</div></html>"
+        );
+
+        answerPanel.removeAll();
+
+        answerGroup = new ButtonGroup();
+        selectedAnswer = "";
+
+        if (question instanceof MultipleChoiceQuestion) {
+
+            MultipleChoiceQuestion mcq =
+                (MultipleChoiceQuestion) question;
+
+            for (String option : mcq.getOptions()) {
+
+                JRadioButton radioButton = new JRadioButton(option);
+                radioButton.setBackground(Color.WHITE);
+
+                radioButton.addActionListener(e -> {
+                    selectedAnswer = option.substring(0, 1);
+                });
+
+                answerGroup.add(radioButton);
+                answerPanel.add(radioButton);
+            }
+
+        } else {
+
+            JRadioButton trueButton = new JRadioButton("True");
+            JRadioButton falseButton = new JRadioButton("False");
+
+            trueButton.setBackground(Color.WHITE);
+            falseButton.setBackground(Color.WHITE);
+
+            trueButton.addActionListener(e -> selectedAnswer = "True");
+            falseButton.addActionListener(e -> selectedAnswer = "False");
+
+            answerGroup.add(trueButton);
+            answerGroup.add(falseButton);
+
+            answerPanel.add(trueButton);
+            answerPanel.add(falseButton);
+        }
+
+        answerPanel.revalidate();
+        answerPanel.repaint();
     }
 
-    // Submit answer without showing correct or incorrect feedback
-    quiz.submitAnswer(currentQuestion, selectedAnswer);
+    private void nextQuestion() {
 
-    // Move to the next question
-    currentQuestion++;
+        if (selectedAnswer.isEmpty()) {
+            JOptionPane.showMessageDialog(
+                this,
+                "Please select an answer first!",
+                "No Answer Selected",
+                JOptionPane.WARNING_MESSAGE
+            );
+            return;
+        }
 
-    displayQuestion();
-}
- 
+        quiz.submitAnswer(currentQuestion, selectedAnswer);
 
-private void showResults() {
+        currentQuestion++;
 
-    int score = quiz.getScore();
-    int total = quiz.getTotalQuestions();
+        displayQuestion();
+    }
 
-    double percentage = quiz.calculatePercentage(score, total);
-    String feedback = quiz.getFeedback(percentage);
+    private void showResults() {
 
-    String resultMessage = "===== QUIZ RESULTS =====\n\n"
+        int score = quiz.getScore();
+        int total = quiz.getTotalQuestions();
+
+        double percentage = quiz.calculatePercentage(score, total);
+        String feedback = quiz.getFeedback(percentage);
+
+        String resultMessage =
+            "===== HTML QUIZ RESULTS =====\n\n"
             + "Total Questions: " + total + "\n"
             + "Correct Answers: " + score + "\n"
             + String.format("Score: %.1f%%\n\n", percentage)
             + feedback;
 
-    String[] options = {"Try Again", "Home"};
+        String[] options = {"Try Again", "Home"};
 
-    int choice = JOptionPane.showOptionDialog(
-        this,
-        resultMessage,
-        "Quiz Completed!",
-        JOptionPane.DEFAULT_OPTION,
-        JOptionPane.INFORMATION_MESSAGE,
-        null,
-        options,
-        options[0]
-    );
+        int choice = JOptionPane.showOptionDialog(
+            this,
+            resultMessage,
+            "HTML Quiz Completed!",
+            JOptionPane.DEFAULT_OPTION,
+            JOptionPane.INFORMATION_MESSAGE,
+            null,
+            options,
+            options[0]
+        );
 
-    if (choice == 0) {
-        // Restart quiz
-        quiz.resetQuiz();
-        currentQuestion = 0;
-        nextButton.setEnabled(true);
-        displayQuestion();
+        if (choice == 0) {
 
-    } else if (choice == 1) {
-        // Return to Main Menu
-        if (onHome != null) {
-            onHome.run();
+            quiz.resetQuiz();
+            currentQuestion = 0;
+            nextButton.setEnabled(true);
+            displayQuestion();
+
+        } else if (choice == 1) {
+
+            if (onHome != null) {
+                onHome.run();
+            }
         }
     }
-}
-
 }
