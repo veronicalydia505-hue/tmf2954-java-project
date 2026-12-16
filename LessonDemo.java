@@ -1,30 +1,27 @@
 //Creator by VERONICA LYDIA ANAK SANDIN 101275
 //Tester by
-public class Lesson {
-    private String title;
-    private String imageFile;
-    private String text;
-    private String code;
-    private String[] keyPoints;
-    private String url;       
-    private String videoUrl;  
+ 
 
-    // Updated Constructor to include videoUrl
-    public Lesson(String title, String imageFile, String text, String code, String url, String videoUrl, String... keyPoints) {
-        this.title = title;
-        this.imageFile = imageFile;
-        this.text = text;
-        this.code = code;
-        this.url = url;
-        this.videoUrl = videoUrl;
-        this.keyPoints = keyPoints;
+import javax.swing.JFrame;
+import javax.swing.JOptionPane;
+import javax.swing.SwingUtilities;
+public class LessonDemo {
+    public static void main(String[] args) {
+        SwingUtilities.invokeLater(() -> {
+            JFrame frame = new JFrame("Learning Module");
+            LearningModule lessons = new LearningModule();
+
+            lessons.setOnHome(() ->
+                    JOptionPane.showMessageDialog(frame, "Home clicked. Later: open the Home screen."));
+            lessons.setOnStartQuiz(() ->
+                    JOptionPane.showMessageDialog(frame, "Start Quiz clicked. Later: open the Quiz screen."));
+
+            frame.add(lessons);
+            frame.setSize(360, 640);                 // phone size
+            frame.setResizable(false);
+            frame.setLocationRelativeTo(null);
+            frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+            frame.setVisible(true);
+        });
     }
-
-    public String getTitle() { return title; }
-    public String getImageFile() { return imageFile; }
-    public String getText() { return text; }
-    public String getCode() { return code; }
-    public String[] getKeyPoints() { return keyPoints; }
-    public String getUrl() { return url; }
-    public String getVideoUrl() { return videoUrl; }
 }
