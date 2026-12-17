@@ -1,4 +1,4 @@
-//Created by: Member 2 (Quiz)
+//Created by: FATIN FITYAH BINTI KAMAROL 83850
 //Tested by:VERONICA 
 
 // Java interface (NOT a GUI) - anything that can be graded implements this.
