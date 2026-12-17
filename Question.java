@@ -1,5 +1,5 @@
 //Created by: Member 2 (Quiz)
-//Tested by:
+//Tested by:VERONICA 
 
 // Abstract parent class of every question type (ABSTRACTION + INHERITANCE)
 public abstract class Question {
