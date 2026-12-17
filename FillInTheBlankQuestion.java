@@ -1,8 +1,7 @@
-//Created by: Member 2 (Quiz)
+//Created by:FATIN FITYAH BINTI KAMAROL 83850
 //Tested by: VERONICA 
 
-// Third question type. The user types the missing word.
-// More than one accepted answer can be written with "|", e.g. "print|println".
+
 public class FillInTheBlankQuestion extends Question {
 
     public FillInTheBlankQuestion(String questionText,
