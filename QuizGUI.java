@@ -1,5 +1,5 @@
 //Created by: Member 2 (Quiz)
-//Tested by:
+//Tested by: Veronica 
 
 import javax.swing.*;
 
