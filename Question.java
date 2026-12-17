@@ -1,4 +1,7 @@
+//Created by: Member 2 (Quiz)
+//Tested by:
 
+// Abstract parent class of every question type (ABSTRACTION + INHERITANCE)
 public abstract class Question {
 
     protected String questionText;
@@ -13,5 +16,11 @@ public abstract class Question {
         return questionText;
     }
 
+    // Text shown to the user after answering. Child classes may OVERRIDE it.
+    public String getCorrectAnswerText() {
+        return correctAnswer;
+    }
+
+    // Each child class decides how its answer is checked (OVERRIDING)
     public abstract boolean checkAnswer(String userAnswer);
 }

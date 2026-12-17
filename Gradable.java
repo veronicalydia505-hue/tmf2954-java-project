@@ -1,9 +1,15 @@
+//Created by: Member 2 (Quiz)
+//Tested by:
 
+// Java interface (NOT a GUI) - anything that can be graded implements this.
 public interface Gradable {
 
     // Calculate quiz score percentage
     double calculatePercentage(int score, int totalQuestions);
 
-    // Display feedback based on the percentage
+    // Message shown for a percentage (see score table in the project brief)
     String getFeedback(double percentage);
+
+    // Badge earned for a percentage ("" if no badge)
+    String getBadge(double percentage);
 }

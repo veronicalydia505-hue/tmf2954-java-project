@@ -1,9 +1,6 @@
 import javax.swing.*;
 import java.awt.*;
 
-import javax.swing.*;
-import java.awt.*;
-
 public class HomeGUI extends JFrame {
 
     private String username;
@@ -34,8 +31,11 @@ public class HomeGUI extends JFrame {
         JButton lessonButton = new JButton("Lesson");
         JButton educationButton = new JButton("Education");
 
+        JButton quizButton = new JButton("Quiz");
+
         styleButton(lessonButton);
         styleButton(educationButton);
+        styleButton(quizButton);
 
         lessonButton.addActionListener(e -> {
             new LearningGUI(
@@ -59,6 +59,11 @@ public class HomeGUI extends JFrame {
             dispose();
         });
 
+        quizButton.addActionListener(e -> {
+            new QuizGUI(username).setVisible(true);
+            dispose();
+        });
+
         mainPanel.add(title);
         mainPanel.add(Box.createVerticalStrut(10));
         mainPanel.add(subtitle);
@@ -66,6 +71,8 @@ public class HomeGUI extends JFrame {
         mainPanel.add(lessonButton);
         mainPanel.add(Box.createVerticalStrut(25));
         mainPanel.add(educationButton);
+        mainPanel.add(Box.createVerticalStrut(25));
+        mainPanel.add(quizButton);
 
         add(mainPanel);
     }

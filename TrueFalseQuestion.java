@@ -1,3 +1,5 @@
+//Created by: Member 2 (Quiz)
+//Tested by:
 
 public class TrueFalseQuestion extends Question {
 
@@ -9,6 +11,7 @@ public class TrueFalseQuestion extends Question {
 
     @Override
     public boolean checkAnswer(String userAnswer) {
-        return correctAnswer.equalsIgnoreCase(userAnswer.trim());
+        return userAnswer != null
+            && correctAnswer.equalsIgnoreCase(userAnswer.trim());
     }
 }
