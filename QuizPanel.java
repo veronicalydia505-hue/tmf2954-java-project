@@ -177,12 +177,10 @@ public class QuizPanel extends JPanel {
         title.setFont(new Font("Arial", Font.BOLD, 28));
         title.setAlignmentX(Component.CENTER_ALIGNMENT);
 
-        JLabel info = new JLabel("<html><center>"
-            + quiz.getTotalQuestions() + " questions<br>"
-            + SECONDS_PER_QUESTION + " seconds per question<br>"
-            + "Earn points and a star badge!</center></html>");
-        info.setFont(new Font("Arial", Font.PLAIN, 15));
-        info.setAlignmentX(Component.CENTER_ALIGNMENT);
+        // one centered label per line (centers reliably in BoxLayout)
+        JLabel info1 = centeredLabel(quiz.getTotalQuestions() + " questions", 15, Font.PLAIN);
+        JLabel info2 = centeredLabel(SECONDS_PER_QUESTION + " seconds per question", 15, Font.PLAIN);
+        JLabel info3 = centeredLabel("Earn points and a star badge!", 15, Font.PLAIN);
 
         bestLabel = new JLabel();
         bestLabel.setFont(new Font("Arial", Font.ITALIC, 14));
@@ -204,7 +202,11 @@ public class QuizPanel extends JPanel {
 
         p.add(title);
         p.add(Box.createVerticalStrut(20));
-        p.add(info);
+        p.add(info1);
+        p.add(Box.createVerticalStrut(4));
+        p.add(info2);
+        p.add(Box.createVerticalStrut(4));
+        p.add(info3);
         p.add(Box.createVerticalStrut(20));
         p.add(bestLabel);
         p.add(Box.createVerticalStrut(40));
