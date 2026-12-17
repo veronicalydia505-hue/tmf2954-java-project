@@ -1,5 +1,5 @@
 //Created by: Member 2 (Quiz)
-//Tested by:
+//Tested by:VERONICA 
 
 public class MultipleChoiceQuestion extends Question {
 
