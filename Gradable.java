@@ -1,5 +1,5 @@
 //Created by: Member 2 (Quiz)
-//Tested by:
+//Tested by:VERONICA 
 
 // Java interface (NOT a GUI) - anything that can be graded implements this.
 public interface Gradable {
